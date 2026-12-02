@@ -28,7 +28,8 @@ import os
 
 # -- Load data ------------------------
 
-input = open(os.path.join(\"${year}\", \"day_${day}\", \"input_day${day}.txt\")).read()
+with open(os.path.join(\"${year}\", \"day_${day}\", \"input_day${day}.txt\")) as f:
+    input = f.read()
 
 # -- Part 1 ------------------------
 
