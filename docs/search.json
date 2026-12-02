@@ -1,5 +1,19 @@
 [
   {
+    "objectID": "2026.html#part-1",
+    "href": "2026.html#part-1",
+    "title": "My 2026 Attempts",
+    "section": "Part 1",
+    "text": "Part 1\n\nimport os\n\nimport polars as pl\n\ninput = pl.read_csv(\n    os.path.join(\"2026\", \"day_01\", \"input_day01.txt\"),\n    has_header=False,\n    new_columns=[\"id\"],\n)\n\nprint(input.group_by(\"id\").len(\"n\").sort(\"n\").tail(3).product().get_column(\"id\")[0])\n\n\n\n182499840\n\n\n0.122 seconds elapsed"
+  },
+  {
+    "objectID": "2026.html#part-2",
+    "href": "2026.html#part-2",
+    "title": "My 2026 Attempts",
+    "section": "Part 2",
+    "text": "Part 2\n\nimport os\n\nimport polars as pl\n\ninput = pl.read_csv(\n    os.path.join(\"2026\", \"day_01\", \"input_day01.txt\"),\n    has_header=False,\n    new_columns=[\"id\"],\n)\n\nprint(input.group_by(\"id\").len(\"n\").sort(\"n\").head(3).product().get_column(\"id\")[0])\n\n\n\n138043584\n\n\n0.003 seconds elapsed"
+  },
+  {
     "objectID": "2024.html#part-1",
     "href": "2024.html#part-1",
     "title": "My 2024 Attempts",
@@ -441,13 +455,6 @@
     "text": "Part 2\nSorry, part 1 was I could manage here."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Advent of Code",
-    "section": "",
-    "text": "2021 2022 2023 2024 2025\n      Website design by Emil Hvitveldt"
-  },
-  {
     "objectID": "2023.html#part-1",
     "href": "2023.html#part-1",
     "title": "My 2023 Attempts",
@@ -553,13 +560,6 @@
     "text": "Part 1\n\nimport os\n\ninput = open(os.path.join(\"2025\", \"day_04\", \"input_day04.txt\")).read().splitlines()\ninput = [list(x) for x in input]\n\ndef get_neighbors(coordinates_of_interest, diagram):\n    x, y = coordinates_of_interest\n    neighbors = []\n    if x &lt; len(diagram[0]) - 1:\n        neighbors.append(diagram[y][x + 1])\n    if x &gt; 0:\n        neighbors.append(diagram[y][x - 1])\n    if y &lt; len(diagram) - 1:\n        neighbors.append(diagram[y + 1][x])\n    if y &gt; 0:\n        neighbors.append(diagram[y - 1][x])\n    if x &lt; len(diagram[0]) - 1 and y &gt; 0:\n        neighbors.append(diagram[y - 1][x + 1])\n    if x &gt; 0 and y &gt; 0:\n        neighbors.append(diagram[y - 1][x - 1])\n    if x &lt; len(diagram[0]) - 1 and y &lt; len(diagram) - 1:\n        neighbors.append(diagram[y + 1][x + 1])\n    if x &gt; 0 and y &lt; len(diagram) - 1:\n        neighbors.append(diagram[y + 1][x - 1])\n\n    n_rolls_inaccessible = len([x for x in neighbors if x == \"@\"])\n\n    return n_rolls_inaccessible\n\n\ndef part1(input):\n    solution = 0\n    for y in range(len(input)):\n        for x in range(len(input[0])):\n            if (input[y][x] == \"@\") & (get_neighbors([x, y], input) &lt; 4):\n                solution += 1\n\n    return solution\n\n\nprint(part1(input))\n\n\n\n1376\n\n\n0.013 seconds elapsed"
   },
   {
-    "objectID": "2025.html#part-2-3",
-    "href": "2025.html#part-2-3",
-    "title": "My 2025 Attempts",
-    "section": "Part 2",
-    "text": "Part 2\n\nimport os\n\ninput = open(os.path.join(\"2025\", \"day_05\", \"input_day05.txt\")).read()\n\ndef part2(input):\n    ing_ranges = input.split(\"\\n\\n\")[0]\n    ing_ranges = sorted(\n        [[int(y) for y in x.split(\"-\")] for x in ing_ranges.splitlines()]\n    )\n\n    fresh_ing_ids = []\n    for min_val, max_val in ing_ranges:\n        if not fresh_ing_ids or (fresh_ing_ids[-1][1] &lt; min_val - 1):\n            fresh_ing_ids = fresh_ing_ids + [[min_val, max_val]]\n        else:\n            fresh_ing_ids[-1][1] = max(fresh_ing_ids[-1][1], max_val)\n\n    num_fresh_ings_ids = sum(\n        max_val - min_val + 1 for min_val, max_val in fresh_ing_ids\n    )\n\n    return num_fresh_ings_ids\n\n\nprint(part2(input))\n\n\n\n332067203034711\n\n\n0.002 seconds elapsed"
-  },
-  {
     "objectID": "2025.html#part-1-4",
     "href": "2025.html#part-1-4",
     "title": "My 2025 Attempts",
@@ -567,11 +567,11 @@
     "text": "Part 1\n\nimport os\n\ninput = open(os.path.join(\"2025\", \"day_05\", \"input_day05.txt\")).read()\n\ndef part1(input):\n    ing_ranges, ingr_ids = input.split(\"\\n\\n\")\n\n    ing_ranges = [[int(y) for y in x.split(\"-\")] for x in ing_ranges.splitlines()]\n\n    ingr_ids = [int(x) for x in ingr_ids.splitlines()]\n\n    fresh_ings = len(\n        set([x for x in ingr_ids for y in ing_ranges if (x &gt;= y[0]) & (x &lt;= y[1])])\n    )\n\n    return fresh_ings\n\n\nprint(part1(input))\n\n\n\n773\n\n\n0.007 seconds elapsed"
   },
   {
-    "objectID": "2025.html#part-2-4",
-    "href": "2025.html#part-2-4",
+    "objectID": "2025.html#part-2-3",
+    "href": "2025.html#part-2-3",
     "title": "My 2025 Attempts",
     "section": "Part 2",
-    "text": "Part 2\n\nimport os\nimport math\n\ninput = open(os.path.join(\"2025\", \"day_06\", \"input_day06.txt\")).read().splitlines()\n\ndef part2(input):\n\n    rev_values = [x[::-1] for x in input]\n\n    grand_total = 0\n    transposed_values = []\n    for x in zip(*rev_values):\n        try:\n            transposed_values = transposed_values + [int(\"\".join(x[:-1]))]\n        except ValueError:\n            continue\n        if x[-1] == \"+\":\n            grand_total += sum(transposed_values)\n            transposed_values = []\n        elif x[-1] == \"*\":\n            grand_total += math.prod(transposed_values)\n            transposed_values = []\n\n    return grand_total\n\n\nprint(part2(input))\n\n\n\n9029931401920\n\n\n0.003 seconds elapsed"
+    "text": "Part 2\n\nimport os\n\ninput = open(os.path.join(\"2025\", \"day_05\", \"input_day05.txt\")).read()\n\ndef part2(input):\n    ing_ranges = input.split(\"\\n\\n\")[0]\n    ing_ranges = sorted(\n        [[int(y) for y in x.split(\"-\")] for x in ing_ranges.splitlines()]\n    )\n\n    fresh_ing_ids = []\n    for min_val, max_val in ing_ranges:\n        if not fresh_ing_ids or (fresh_ing_ids[-1][1] &lt; min_val - 1):\n            fresh_ing_ids = fresh_ing_ids + [[min_val, max_val]]\n        else:\n            fresh_ing_ids[-1][1] = max(fresh_ing_ids[-1][1], max_val)\n\n    num_fresh_ings_ids = sum(\n        max_val - min_val + 1 for min_val, max_val in fresh_ing_ids\n    )\n\n    return num_fresh_ings_ids\n\n\nprint(part2(input))\n\n\n\n332067203034711\n\n\n0.002 seconds elapsed"
   },
   {
     "objectID": "2025.html#part-1-5",
@@ -581,11 +581,11 @@
     "text": "Part 1\n\nimport os\nimport math\n\ninput = open(os.path.join(\"2025\", \"day_06\", \"input_day06.txt\")).read().splitlines()\n\ndef part1(input):\n    values = [[int(y) for y in x.split(\" \") if len(y) &gt; 0] for x in input[:-1]]\n    operators = [x for x in input[-1].split(\" \") if len(x) &gt; 0]\n\n    assert len(operators) == len(values[0])\n\n    answers = []\n    for i in range(len(values[0])):\n        values_of_interest = [values[i] for values in values]\n        answers = answers + [\n            (\n                sum(values_of_interest)\n                if operators[i] == \"+\"\n                else math.prod(values_of_interest)\n            )\n        ]\n\n    grand_total = sum(answers)\n\n    return grand_total\n\n\nprint(part1(input))\n\n\n\n4693419406682\n\n\n0.003 seconds elapsed"
   },
   {
-    "objectID": "2025.html#part-2-5",
-    "href": "2025.html#part-2-5",
+    "objectID": "2025.html#part-2-4",
+    "href": "2025.html#part-2-4",
     "title": "My 2025 Attempts",
     "section": "Part 2",
-    "text": "Part 2\n\nimport os\n\ninput = open(os.path.join(\"2025\", \"day_07\", \"input_day07.txt\")).read().splitlines()\n\ndef process_tachyon_manifold_diagram(input):\n    width = len(input[0])\n    beams = [0] * width\n    beams[input[0].index(\"S\")] = 1\n\n    n_splits = 0\n    for manifold_row in input[1:]:\n        for manifold_col in range(width):\n            if manifold_row[manifold_col] == \"^\" and beams[manifold_col] &gt; 0:\n                beams[manifold_col - 1] += beams[manifold_col]\n                beams[manifold_col + 1] += beams[manifold_col]\n                n_splits += 1\n                beams[manifold_col] = 0\n\n    return n_splits, beams\n\ndef part2(input):\n    _, beams = process_tachyon_manifold_diagram(input)\n\n    n_timelines = sum(beams)\n\n    return n_timelines\n\n\nprint(part2(input))\n\n\n\n15811946526915\n\n\n0.002 seconds elapsed"
+    "text": "Part 2\n\nimport os\nimport math\n\ninput = open(os.path.join(\"2025\", \"day_06\", \"input_day06.txt\")).read().splitlines()\n\ndef part2(input):\n\n    rev_values = [x[::-1] for x in input]\n\n    grand_total = 0\n    transposed_values = []\n    for x in zip(*rev_values):\n        try:\n            transposed_values = transposed_values + [int(\"\".join(x[:-1]))]\n        except ValueError:\n            continue\n        if x[-1] == \"+\":\n            grand_total += sum(transposed_values)\n            transposed_values = []\n        elif x[-1] == \"*\":\n            grand_total += math.prod(transposed_values)\n            transposed_values = []\n\n    return grand_total\n\n\nprint(part2(input))\n\n\n\n9029931401920\n\n\n0.003 seconds elapsed"
   },
   {
     "objectID": "2025.html#part-1-6",
@@ -595,11 +595,11 @@
     "text": "Part 1\n\nimport os\n\ninput = open(os.path.join(\"2025\", \"day_07\", \"input_day07.txt\")).read().splitlines()\n\ndef process_tachyon_manifold_diagram(input):\n    width = len(input[0])\n    beams = [0] * width\n    beams[input[0].index(\"S\")] = 1\n\n    n_splits = 0\n    for manifold_row in input[1:]:\n        for manifold_col in range(width):\n            if manifold_row[manifold_col] == \"^\" and beams[manifold_col] &gt; 0:\n                beams[manifold_col - 1] += beams[manifold_col]\n                beams[manifold_col + 1] += beams[manifold_col]\n                n_splits += 1\n                beams[manifold_col] = 0\n\n    return n_splits, beams\n\ndef part1(input):\n    n_splits, _ = process_tachyon_manifold_diagram(input)\n\n    return n_splits\n\n\nprint(part1(input))\n\n\n\n1553\n\n\n0.002 seconds elapsed"
   },
   {
-    "objectID": "2025.html#part-2-6",
-    "href": "2025.html#part-2-6",
+    "objectID": "2025.html#part-2-5",
+    "href": "2025.html#part-2-5",
     "title": "My 2025 Attempts",
     "section": "Part 2",
-    "text": "Part 2\n\nimport os\nfrom shapely.geometry import Polygon\n\ninput = open(os.path.join(\"2025\", \"day_09\", \"input_day09.txt\")).read().splitlines()\n\ndef part2(input):\n    coords = [[int(y) for y in x.split(\",\")] for x in input]\n\n    initial_area = Polygon(coords)\n\n    areas = []\n    for xmin, ymin in coords:\n        for xmax, ymax in coords:\n            rectangle = Polygon(\n                [(xmin, ymin), (xmin, ymax), (xmax, ymax), (xmax, ymin)]\n            )\n            if initial_area.contains(rectangle):\n                areas.append((abs(xmax - xmin) + 1) * (abs(ymax - ymin) + 1))\n\n    largest_area = max(areas)\n\n    return largest_area\n\n\nprint(part2(input))\n\n\n\n1439894345\n\n\n5.019 seconds elapsed"
+    "text": "Part 2\n\nimport os\n\ninput = open(os.path.join(\"2025\", \"day_07\", \"input_day07.txt\")).read().splitlines()\n\ndef process_tachyon_manifold_diagram(input):\n    width = len(input[0])\n    beams = [0] * width\n    beams[input[0].index(\"S\")] = 1\n\n    n_splits = 0\n    for manifold_row in input[1:]:\n        for manifold_col in range(width):\n            if manifold_row[manifold_col] == \"^\" and beams[manifold_col] &gt; 0:\n                beams[manifold_col - 1] += beams[manifold_col]\n                beams[manifold_col + 1] += beams[manifold_col]\n                n_splits += 1\n                beams[manifold_col] = 0\n\n    return n_splits, beams\n\ndef part2(input):\n    _, beams = process_tachyon_manifold_diagram(input)\n\n    n_timelines = sum(beams)\n\n    return n_timelines\n\n\nprint(part2(input))\n\n\n\n15811946526915\n\n\n0.002 seconds elapsed"
   },
   {
     "objectID": "2025.html#part-1-7",
@@ -609,10 +609,17 @@
     "text": "Part 1\n\nimport os\nfrom shapely.geometry import Polygon\n\ninput = open(os.path.join(\"2025\", \"day_09\", \"input_day09.txt\")).read().splitlines()\n\ndef part1(input):\n    coords = [[int(y) for y in x.split(\",\")] for x in input]\n\n    areas = []\n    for xmin, ymin in coords:\n        for xmax, ymax in coords:\n            areas.append((abs(xmax - xmin) + 1) * (abs(ymax - ymin) + 1))\n\n    largest_area = max(areas)\n\n    return largest_area\n\n\nprint(part1(input))\n\n\n\n4777967538\n\n\n0.041 seconds elapsed"
   },
   {
-    "objectID": "2025.html#part-2-7",
-    "href": "2025.html#part-2-7",
+    "objectID": "2025.html#part-2-6",
+    "href": "2025.html#part-2-6",
     "title": "My 2025 Attempts",
     "section": "Part 2",
-    "text": "Part 2\n\nimport os\nfrom shapely.geometry import Polygon\n\ninput = open(os.path.join(\"2025\", \"day_09\", \"input_day09.txt\")).read().splitlines()\n\ndef part2(input):\n    coords = [[int(y) for y in x.split(\",\")] for x in input]\n\n    initial_area = Polygon(coords)\n\n    areas = []\n    for xmin, ymin in coords:\n        for xmax, ymax in coords:\n            rectangle = Polygon(\n                [(xmin, ymin), (xmin, ymax), (xmax, ymax), (xmax, ymin)]\n            )\n            if initial_area.contains(rectangle):\n                areas.append((abs(xmax - xmin) + 1) * (abs(ymax - ymin) + 1))\n\n    largest_area = max(areas)\n\n    return largest_area\n\n\nprint(part2(input))\n\n\n\n1439894345\n\n\n5.058 seconds elapsed"
+    "text": "Part 2\n\nimport os\nfrom shapely.geometry import Polygon\n\ninput = open(os.path.join(\"2025\", \"day_09\", \"input_day09.txt\")).read().splitlines()\n\ndef part2(input):\n    coords = [[int(y) for y in x.split(\",\")] for x in input]\n\n    initial_area = Polygon(coords)\n\n    areas = []\n    for xmin, ymin in coords:\n        for xmax, ymax in coords:\n            rectangle = Polygon(\n                [(xmin, ymin), (xmin, ymax), (xmax, ymax), (xmax, ymin)]\n            )\n            if initial_area.contains(rectangle):\n                areas.append((abs(xmax - xmin) + 1) * (abs(ymax - ymin) + 1))\n\n    largest_area = max(areas)\n\n    return largest_area\n\n\nprint(part2(input))\n\n\n\n1439894345\n\n\n5.019 seconds elapsed"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Advent of Code",
+    "section": "",
+    "text": "2021 2022 2023 2024 2025 2026\n      Website design by Emil Hvitveldt"
   }
 ]
