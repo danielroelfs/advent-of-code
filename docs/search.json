@@ -621,5 +621,12 @@
     "title": "Advent of Code",
     "section": "",
     "text": "2021 2022 2023 2024 2025 2026\n      Website design by Emil Hvitveldt"
+  },
+  {
+    "objectID": "2026.html#part-2-1",
+    "href": "2026.html#part-2-1",
+    "title": "My 2026 Attempts",
+    "section": "Part 2",
+    "text": "Part 2\n\nimport os\n\nwith open(os.path.join(\"2026\", \"day_02\", \"input_day02.txt\")) as f:\n    input = f.read()\n\ndistance_rearranged = len(input) * 6 - 5\n\nprint(distance_rearranged)\n\n\n\n5695\n\n\n0.002 seconds elapsed"
   }
 ]

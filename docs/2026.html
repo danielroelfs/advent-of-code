@@ -194,8 +194,7 @@ p a:hover {
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<style>#panelset_001_day-2 {color: #D63131 !important;}
-#panelset_001_day-3 {color: #D63131 !important;}
+<style>#panelset_001_day-3 {color: #D63131 !important;}
 #panelset_001_day-4 {color: #D63131 !important;}
 #panelset_001_day-5 {color: #D63131 !important;}
 #panelset_001_day-6 {color: #D63131 !important;}
@@ -273,6 +272,52 @@ p a:hover {
 </section>
 <section id="day-2" class="level1 panel-name panel">
 <h1 class="panel-name">Day 2</h1>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(os.path.join(<span class="st">"2026"</span>, <span class="st">"day_02"</span>, <span class="st">"input_day02.txt"</span>)) <span class="im">as</span> f:</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">input</span> <span class="op">=</span> f.read()</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>waypoints <span class="op">=</span> <span class="st">"roygbv"</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>waypoints2 <span class="op">=</span> waypoints <span class="op">+</span> waypoints</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>distance <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c <span class="kw">in</span> <span class="bu">input</span>:</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    distance_in_path <span class="op">=</span> distance <span class="op">%</span> <span class="bu">len</span>(waypoints)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    index <span class="op">=</span> waypoints2.find(c, distance_in_path <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    distance <span class="op">+=</span> index <span class="op">-</span> distance_in_path</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(distance)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>3582</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.002 seconds elapsed</code></pre>
+</div>
+</div>
+<section id="part-2-1" class="level2">
+<h2 class="anchored" data-anchor-id="part-2-1">Part 2</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(os.path.join(<span class="st">"2026"</span>, <span class="st">"day_02"</span>, <span class="st">"input_day02.txt"</span>)) <span class="im">as</span> f:</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">input</span> <span class="op">=</span> f.read()</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>distance_rearranged <span class="op">=</span> <span class="bu">len</span>(<span class="bu">input</span>) <span class="op">*</span> <span class="dv">6</span> <span class="op">-</span> <span class="dv">5</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(distance_rearranged)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>5695</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.002 seconds elapsed</code></pre>
+</div>
+</div>
+</section>
 </section>
 <section id="day-3" class="level1 panel-name panel">
 <h1 class="panel-name">Day 3</h1>
